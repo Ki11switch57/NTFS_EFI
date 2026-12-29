@@ -1,0 +1,25 @@
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  x64:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        shell: pwsh
+        run: .\build.ps1 -Platform x64
+
+      - name: Upload binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: ntfs-efi-x64
+          path: bin/x64/*.efi
+          if-no-files-found: error
